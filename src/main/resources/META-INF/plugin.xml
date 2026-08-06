@@ -1,0 +1,28 @@
+<idea-plugin>
+    <id>com.micompress</id>
+    <name>MiCompress</name>
+    <vendor url="https://micompress.com">MiCompress</vendor>
+
+    <description><![CDATA[
+        Compress <b>images, PDFs, video, audio, documents &amp; archives</b> from the Project view,
+        powered by <a href="https://micompress.com">micompress.com</a>.
+        <br/>
+        Right-click one or more files &rarr; <b>Compress with MiCompress</b> to write an optimized
+        <code>-min</code> copy next to each original.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="MiCompress" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="MiCompress.Compress"
+                class="com.micompress.CompressAction"
+                text="Compress with MiCompress"
+                description="Compress the selected file(s) via micompress.com">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
